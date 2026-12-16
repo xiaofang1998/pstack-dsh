@@ -1,0 +1,287 @@
+[
+  {
+    "file": "*",
+    "old": "`~/.agents/pstack-models.md` in other harnesses)",
+    "new": "`~/.dsh/pstack-models.md` in DSH, `~/.agents/pstack-models.md` in other harnesses)"
+  },
+  {
+    "file": "*",
+    "old": "`spawn_agent` in Codex.",
+    "new": "`spawn_agent` in Codex, `subagent` in DSH (it takes `provider` and `model` together plus `reasoning_effort`, and has no `subagent_type`)."
+  },
+  {
+    "file": "*",
+    "old": "`generalPurpose` in Cursor)",
+    "new": "`generalPurpose` in Cursor, `subagent` in DSH)"
+  },
+  {
+    "file": "*",
+    "old": "`.agents/skills/` (Codex, OpenCode, and others)",
+    "new": "`.dsh/skills/` (DSH), `.agents/skills/` (Codex, OpenCode, and others)"
+  },
+  {
+    "file": "*",
+    "old": "`~/.codex/skills/`, `~/.agents/skills/`.",
+    "new": "`~/.codex/skills/`, `~/.dsh/skills/` (DSH), `~/.agents/skills/`."
+  },
+  {
+    "file": "*",
+    "old": "`~/.config/opencode/skills/`, or `~/.agents/skills/`.",
+    "new": "`~/.config/opencode/skills/`, `~/.dsh/skills/` (DSH), or `~/.agents/skills/`."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "Before commit → `/deslop` from the `cursor-team-kit` plugin. Without it, see **Harness**.",
+    "new": "Before commit → `/deslop` from the `cursor-team-kit` plugin. Without it, see **Harness**: in DSH, run **unslop** over the diff."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`. Without them, see **Harness**.",
+    "new": "Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`. Without them, see **Harness**. In DSH, drive the app with Playwright or a CDP browser over the terminal, or run the CLI directly."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "**Use `subagent_type: \"poteto-agent\"` for any subagent you spawn directly inside a playbook step.**",
+    "new": "**Use `subagent_type: \"poteto-agent\"` for any subagent you spawn directly inside a playbook step.** In DSH there is no `subagent_type`, so call `subagent({ name, description, prompt })` and open the prompt with this file's absolute path."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "If you can't tell which harness you are, check which of the paths below exist.",
+    "new": "If you can't tell which harness you are, check which of the paths below exist. A `~/.dsh/` directory holding `sessions/` and `skills/` means DSH."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "Elsewhere, `/setup-pstack` writes `~/.agents/pstack-models.md`.",
+    "new": "Elsewhere, `/setup-pstack` writes `~/.dsh/pstack-models.md` in DSH and `~/.agents/pstack-models.md` in the rest."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "OpenCode: `~/.local/share/opencode/storage/`.",
+    "new": "OpenCode: `~/.local/share/opencode/storage/`. DSH: `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "`AskQuestion` means your structured-question tool: `AskUserQuestion` in Claude Code, `question` in OpenCode.",
+    "new": "`AskQuestion` means your structured-question tool: `AskUserQuestion` in Claude Code, `question` in OpenCode, `ask_user_question` in DSH (`multi_select: true` for a multi-select question)."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "`/loop` is built into Cursor and Claude Code. Without it, wait between checks with a timed shell command.",
+    "new": "`/loop` is built into Cursor and Claude Code. Without it, wait between checks with a timed shell command. In DSH, `schedule_create` is the recurring wake-up.\n- **DSH.** `Task` means `subagent`: pass `name`, `description`, `prompt`, plus `provider` and `model` together and `reasoning_effort` when the role names a model, and `cwd` for a worktree. It runs in the background and reports back. `subagent_fork` continues this conversation in a child, and `subagent_codex` or `subagent_claude_code` delegate to another CLI. There is no `readonly` flag, so say \"read-only\" in the prompt and give the child no write task. `list_agents` and `send_message` steer a running child; `team_task_create` and `team_task_update` carry `blocked_by` and `write_scopes` for ordered fan-out; `create_worktree` replaces a cloud checkout.\n- **DSH models.** `list_subagent_models()` lists providers, `list_subagent_models({ provider })` lists that provider's models, and adding `model` returns its reasoning efforts. A role value reads `<provider>/<model>@<effort>`, for example `deepseek-account/deepseek-flash@max`, because DSH takes `provider`, `model`, and `reasoning_effort` as separate arguments. `list_subagent_models({ provider, model })` lists the efforts.\n- **DSH settings.** `/setup-pstack` writes `~/.dsh/pstack-models.md` and one pointer line in `~/.dsh/AGENTS.md`, which DSH loads as user-global workspace instructions in every session.\n- **DSH transcripts.** `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, where `<slug>` is the workspace path with every character that isn't a letter or digit turned into \"-\" and the whole is wrapped in `--`. The file is zstd-compressed JSONL, so decompress it before parsing.\n- **DSH questions.** `ask_user_question`, with `questions[]` and `multi_select: true`.\n- **DSH skill folders.** Project `.dsh/skills/`, user `~/.dsh/skills/`. A skill is `<name>/SKILL.md` with `name` and `description` frontmatter.\n- **DSH substitutes for Cursor-only tools.** `/loop` becomes `schedule_create`. Bugbot becomes a reviewer subagent. Automations become scheduled or automation tasks. Custom Modes become agent presets. `/deslop` becomes **unslop**. `control-ui` becomes Playwright or a CDP browser over the terminal, and `control-cli` becomes a terminal run. `/visualize` becomes a Mermaid diagram or a chart drawn by a script. `/create-skill` becomes a hand-written `SKILL.md`."
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "- **Claude Code:** `~/.claude/rules/pstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session.",
+    "new": "- **Claude Code:** `~/.claude/rules/pstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session.\n- **DSH:** `~/.dsh/pstack-models.md`, plus one pointer line in `~/.dsh/AGENTS.md`, which DSH loads as user-global workspace instructions in every session."
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "`question` in OpenCode) over free text",
+    "new": "`question` in OpenCode, `ask_user_question` in DSH) over free text"
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "In Cursor, include the frontmatter below with `alwaysApply: true`. In other harnesses, write the settings file without the frontmatter (start at the first `#` line).",
+    "new": "In Cursor, include the frontmatter below with `alwaysApply: true`. In DSH and other harnesses, write the settings file without the frontmatter (start at the first `#` line). In DSH, also keep the pointer line in `~/.dsh/AGENTS.md` pointing at it, and write each role value as `<provider>/<model>@<effort>`, because DSH's `subagent` takes `provider`, `model`, and `reasoning_effort` separately."
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "Tell the user which file was written. In Cursor and Claude Code, it applies to new sessions. In other harnesses, pstack skills read `~/.agents/pstack-models.md` when they pick a model.",
+    "new": "Tell the user which file was written. In Cursor, Claude Code, and DSH it applies to new sessions, because each harness loads the rule automatically. In the remaining harnesses, pstack skills read `~/.agents/pstack-models.md` when they pick a model."
+  },
+  {
+    "file": "automate-me/SKILL.md",
+    "old": "The skill-authoring skill is `create-skill` in Cursor (built in) or Anthropic's `skill-creator`.",
+    "new": "The skill-authoring skill is `create-skill` in Cursor (built in), Anthropic's `skill-creator`, or a hand-written `<name>/SKILL.md` in DSH."
+  },
+  {
+    "file": "automate-me/SKILL.md",
+    "old": "- **Cursor:** the system prompt names the workspace's `agent-transcripts/` directory under `~/.cursor/projects/`.",
+    "new": "- **Cursor:** the system prompt names the workspace's `agent-transcripts/` directory under `~/.cursor/projects/`.\n- **DSH:** `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, where `<slug>` is the workspace path with every character that isn't a letter or digit turned into \"-\" and the whole is wrapped in `--`. It is zstd-compressed JSONL, so decompress it before reading."
+  },
+  {
+    "file": "automate-me/SKILL.md",
+    "old": "`question` in OpenCode) rather than",
+    "new": "`question` in OpenCode, `ask_user_question` in DSH) rather than"
+  },
+  {
+    "file": "automate-me/SKILL.md",
+    "old": "multi-select (`allow_multiple: true` in Cursor)",
+    "new": "multi-select (`allow_multiple: true` in Cursor, `multi_select: true` in DSH)"
+  },
+  {
+    "file": "maintain-verification-skill/SKILL.md",
+    "old": "`.pi/skills/`, or `.agents/skills/`",
+    "new": "`.pi/skills/`, `.dsh/skills/` (DSH), or `.agents/skills/`"
+  },
+  {
+    "file": "recall/SKILL.md",
+    "old": "- **Claude Code:** `~/.claude/projects/<slug>/<session-id>.jsonl`.",
+    "new": "- **DSH:** `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`. `<slug>` is the workspace path with every character that isn't a letter or digit turned into \"-\", wrapped in `--` (`C:\\Users\\you\\proj` becomes `--C-Users-you-proj--`). The file is zstd-compressed JSONL, so decompress it before parsing.\n- **Claude Code:** `~/.claude/projects/<slug>/<session-id>.jsonl`."
+  },
+  {
+    "file": "reflect/SKILL.md",
+    "old": "In other harnesses, see **Harness** in the **poteto-mode** skill. Never read other projects' sessions.",
+    "new": "In DSH, `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, decompressed first. In other harnesses, see **Harness** in the **poteto-mode** skill. Never read other projects' sessions."
+  },
+  {
+    "file": "reflect/SKILL.md",
+    "old": "such as `.claude/skills/<skill>/` or `~/.agents/skills/<skill>/`",
+    "new": "such as `.dsh/skills/<skill>/` or `~/.dsh/skills/<skill>/` in DSH, or `.claude/skills/<skill>/` or `~/.agents/skills/<skill>/` elsewhere"
+  },
+  {
+    "file": "show-me-your-work/SKILL.md",
+    "old": "In Claude Code, `~/.claude/projects/<slug>/`",
+    "new": "In DSH, `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, decompressed. In Claude Code, `~/.claude/projects/<slug>/`"
+  },
+  {
+    "file": "ketchup/SKILL.md",
+    "old": "a chart or diagram from `/visualize` (Cursor) or your harness's charting tool",
+    "new": "a chart or diagram from `/visualize` (Cursor), a generated chart in DSH, or your harness's charting tool"
+  },
+  {
+    "file": "ketchup/SKILL.md",
+    "old": "(`/visualize` in Cursor, or your harness's charting tool)",
+    "new": "(`/visualize` in Cursor, or your harness's charting tool; in DSH render a Mermaid diagram or a chart with a script)"
+  },
+  {
+    "file": "poteto-mode/playbooks/autonomous-run.md",
+    "old": "not a pstack skill. Without one, see **Harness** in SKILL.md).",
+    "new": "not a pstack skill. Without one, see **Harness** in SKILL.md; in DSH, `schedule_create` is the wake mechanism)."
+  },
+  {
+    "file": "poteto-mode/playbooks/autopilot-full.md",
+    "old": "Each owner is a Cursor cloud agent that builds,",
+    "new": "Each owner is a Cursor cloud agent (in DSH, a `subagent` in its own `create_worktree` checkout) that builds,"
+  },
+  {
+    "file": "poteto-mode/playbooks/autopilot-full.md",
+    "old": "the slop-strip (the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`))",
+    "new": "the slop-strip (the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`), or **unslop** over the diff in DSH)"
+  },
+  {
+    "file": "poteto-mode/playbooks/autopilot-full.md",
+    "old": "through its control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`)",
+    "new": "through its control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`, or Playwright and a terminal run in DSH)"
+  },
+  {
+    "file": "poteto-mode/playbooks/bug-fix.md",
+    "old": "Drive a long or stubborn hunt with Cursor's `/loop` command.",
+    "new": "Drive a long or stubborn hunt with Cursor's `/loop` command, or `schedule_create` in DSH."
+  },
+  {
+    "file": "poteto-mode/playbooks/opening-a-pr.md",
+    "old": "Run `/deslop` from `cursor-team-kit` over the diff before commit.",
+    "new": "Run `/deslop` from `cursor-team-kit` over the diff before commit, or **unslop** in DSH."
+  },
+  {
+    "file": "poteto-mode/playbooks/shipping.md",
+    "old": "One verifier per PR, each a Cursor cloud agent, runs the change",
+    "new": "One verifier per PR, each a Cursor cloud agent (in DSH, a `subagent`), runs the change"
+  },
+  {
+    "file": "poteto-mode/playbooks/shipping.md",
+    "old": "with the matching control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`)",
+    "new": "with the matching control skill (such as `control-ui` or `control-cli` from `cursor-team-kit`, or Playwright and a terminal run in DSH)"
+  },
+  {
+    "file": "poteto-mode/playbooks/worktree-cleanup.md",
+    "old": "misses one that lives at `.cursor/worktrees/myrepo/x`",
+    "new": "misses one that lives at `.cursor/worktrees/myrepo/x` or under DSH's own worktree root"
+  },
+  {
+    "file": "poteto-mode/playbooks/worktree-cleanup.md",
+    "old": "`~/Library/Application Support/Cursor` (`state.vscdb.backup`",
+    "new": "`~/Library/Application Support/Cursor` (and, for DSH, `~/.dsh/cache` and `~/.dsh/.pnpm-store`) (`state.vscdb.backup`"
+  },
+  {
+    "file": "poteto-mode/playbooks/authoring-a-skill.md",
+    "old": "**create-skill** in Cursor (built in), or Anthropic's `skill-creator` elsewhere.",
+    "new": "**create-skill** in Cursor (built in), Anthropic's `skill-creator` elsewhere, or a hand-written `<name>/SKILL.md` with `name` and `description` frontmatter in DSH."
+  },
+  {
+    "file": "poteto-mode/playbooks/eval.md",
+    "old": "(in Cursor, the `agent-transcripts/` directory the system prompt names. Other harnesses: see **Harness** in SKILL.md)",
+    "new": "(in Cursor, the `agent-transcripts/` directory the system prompt names; in DSH, `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, decompressed; other harnesses: see **Harness** in SKILL.md)"
+  },
+  {
+    "file": "poteto-mode/playbooks/session-pickup.md",
+    "old": "(in Cursor, the `agent-transcripts/` directory the system prompt names. Other harnesses: see **Harness** in SKILL.md.",
+    "new": "(in Cursor, the `agent-transcripts/` directory the system prompt names; in DSH, `~/.dsh/sessions/--<slug>--/<session-dir>/session.v4.jsonl.zstd`, decompressed; other harnesses: see **Harness** in SKILL.md."
+  },
+  {
+    "file": "poteto-help/SKILL.md",
+    "old": "and pick the skills.",
+    "new": "and pick the skills, or copy them into `~/.dsh/skills/` in DSH."
+  },
+  {
+    "file": "poteto-help/SKILL.md",
+    "old": "is skipped with a one-line note.",
+    "new": "is skipped with a one-line note. DSH follows the **Harness** section of `poteto-mode`, which maps every Cursor name it uses."
+  },
+  {
+    "file": "poteto-help/SKILL.md",
+    "old": "Custom Modes and `/loop` are Cursor features.",
+    "new": "Custom Modes and `/loop` are Cursor features; in DSH they become agent presets and `schedule_create`."
+  },
+  {
+    "file": "poteto-help/SKILL.md",
+    "old": "Elsewhere, start each new task with `/poteto-mode`.",
+    "new": "Elsewhere, start each new task with `/poteto-mode`. DSH keeps agent presets in `~/.dsh/.agent-presets/`."
+  },
+  {
+    "file": "poteto-help/SKILL.md",
+    "old": "- `/loop` and `/create-skill` are Cursor built-ins.",
+    "new": "- `/loop` and `/create-skill` are Cursor built-ins. In DSH none of `/loop`, `/deslop`, `control-cli`, `control-ui`, or `/create-skill` exist; see **Harness** in `poteto-mode` for each substitute."
+  },
+  {
+    "file": "*",
+    "old": "<session-id>/session.v4.jsonl.zstd",
+    "new": "<session-dir>/session.v4.jsonl.zstd"
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "Role lines name a provider and a model, never a Cursor slug.",
+    "new": "A role value reads `<provider>/<model>@<effort>`, for example `deepseek-account/deepseek-flash@max`, because DSH takes `provider`, `model`, and `reasoning_effort` as separate arguments. `list_subagent_models({ provider, model })` lists the efforts."
+  },
+  {
+    "file": "poteto-mode/SKILL.md",
+    "old": "(`effort` on Claude Code's `Agent`)",
+    "new": "(`effort` on Claude Code's `Agent`, `reasoning_effort` in DSH)"
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "write each role value as `<provider>/<model>`, because DSH's `subagent` takes `provider` and `model` separately.",
+    "new": "write each role value as `<provider>/<model>@<effort>`, because DSH's `subagent` takes `provider`, `model`, and `reasoning_effort` separately."
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models` or `pi --list-models`).",
+    "new": "If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models`, `pi --list-models`, or in DSH `list_subagent_models({ provider, model })` for the efforts a model accepts)."
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "OpenCode `task`, Codex `spawn_agent`). That is the dependable source.",
+    "new": "OpenCode `task`, Codex `spawn_agent`, DSH `list_subagent_models`). That is the dependable source."
+  },
+  {
+    "file": "create-verification-skill/SKILL.md",
+    "old": "`.cursor/skills/` in Cursor, `.claude/skills/` in Claude Code, `.pi/skills/` in Pi, `.agents/skills/` in Codex, OpenCode, and others.",
+    "new": "`.cursor/skills/` in Cursor, `.claude/skills/` in Claude Code, `.pi/skills/` in Pi, `.dsh/skills/` in DSH, `.agents/skills/` in Codex, OpenCode, and others."
+  },
+  {
+    "file": "maintain-verification-skill/SKILL.md",
+    "old": "`.pi/skills/`, or `.agents/skills/`",
+    "new": "`.pi/skills/`, `.dsh/skills/` (DSH), or `.agents/skills/`"
+  },
+  {
+    "file": "make-bot-ui/SKILL.md",
+    "old": "Build a page the user clicks. A server on this computer POSTs JSON to a webhook routine. The bot wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.\n\n## Create the webhook routine",
+    "new": "Build a page the user clicks. A server on this computer POSTs JSON to a webhook routine. The bot wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.\n\n**DSH has none of this.** `update_state` has no `routine` target, there is no Routines panel, no `api2.cursor.sh` webhook, and no sender key. In DSH the wake mechanism is `schedule_create`, whose prompt is the wake-up message, or an automation task. Build the page, point it at a scheduled task or at a local server that calls one, and say plainly that DSH provides no inbound webhook. Everything after this paragraph is Cursor-only reference.\n\n## Cursor-only reference: create the webhook routine"
+  },
+  {
+    "file": "setup-pstack/SKILL.md",
+    "old": "interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\n```\n\n### 6. Confirm",
+    "new": "interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\n```\n\nIn DSH the same shape carries `<provider>/<model>@<effort>` values and no frontmatter, so write it like this, with the real routes you detected:\n\n```\n# pstack model configuration (DSH). One line per role. Delete a line to fall back to the skill default.\n# A role value is <provider>/<model>@<reasoning effort>.\n# defaults: 3\n# budget: large (max)\nfeature, refactoring: deepseek-account/deepseek-flash@max\nbug-fix: deepseek-account/deepseek-flash@max\nperf-issue: deepseek-account/deepseek-flash@max\nhillclimb: deepseek-account/deepseek-flash@max\njudgment and prose: deepseek-account/deepseek-flash@max\narena runners: deepseek-account/deepseek-flash@high, deepseek-account/deepseek-flash@max\narena cross-judge pool: deepseek-account/deepseek-flash@max\nswarm workers: deepseek-account/deepseek-flash@high\ninterrogate reviewers: deepseek-account/deepseek-flash@high, deepseek-account/deepseek-flash@max\n```\n\nIf DSH has one provider, say that a cross-vendor judge and a model race cannot run, and record that in a comment line instead of inventing a second vendor.\n\n### 6. Confirm"
+  }
+]
